@@ -25,8 +25,9 @@ Increment the sensor’s number of failures by the amount.
 Restores the sensor’s status (sensorOn to True), resets the number of failures and tolerance levels. Reset is called after the main class has successfully sent valid data associated with the sensor
 
 ### notify()
-Emails the user the error logs (Deprecated).
-report(id, msg)
+Emails the user the error logs (Deprecated since server is updated to accept errors as a sensor data)
+
+### report(id, msg)
 Will receive an error and log it.
 
 If there is a sensorID/errorID supplied, it will look for it’s message in a separate errorData.json. Otherwise a default message is logged.
@@ -53,12 +54,14 @@ Contains more details regarding errors that can happen while the code is running
 
 The file can be distinguished into two parts:
 data: Contains the parameters for uploading the errors as observations. Also holds other parameters for data wrapping
-messages: Contains a list of errors and their detailed messages. The level of importance of each error corresponds to their position in the list (0: for critical errors, 1: for warnings/maintenance, 2: updates, 3: otherwise). Each error is paired with a list of messages. If an error does not have a message, a default error message is filled instead
+messages: Contains a list of errors and their detailed messages. The level of generality of each error corresponds to their position in the list (i.e the first error message is the default message for the sensor if a specific scenario for failure is not traversed). Each error is paired with a list of messages. If an error does not have a message, a default error message is filled instead
 
 Here are the following error codes:
 - "default": "Sensor failure, {} faulty"
-- "ultra": "Ultrasonic sensor faulty", " failed to restart",	" could not receive feedback" 
+- "ultra": "Ultrasonic sensor faulty", " failed to restart", " could not receive feedback" 
 - "weight": "Load sensor faulty", " failed to restart", " gave illegal readings"
 - "tippers": "Online connection failed", " Pi could not connect online", " server refused to connect"
+
+The following messages are handcrafted to reflect past sensor failures. It is highly recommended to modify error codes in this file when adding a new sensor.
 
 If the sensor is not specified on the file, a default message is chosen
