@@ -1,9 +1,16 @@
 Monitors each sensor’s status by counting every sensor’s failure, and updating whenever a sensor faults. This class is called at the start of the run() function of each bin and created as a Zstate.
-A ZState is broken down into three categories, sensor operation, # of sensor failures, and sensor tolerance. If a sensor fails past its tolerance levels, it’s operation is deemed faulty and will report it to the log and/or send a notification. Here are the sensorID’s for the following sensors:
+
+### How It Works 
+A ZState is broken down into three categories, sensor operation, # of sensor failures, and sensor tolerance. If a sensor fails past its tolerance levels, it’s operation is deemed faulty and will report it to the log and/or send a notification.
+
+Here are the sensorID’s for the following sensors:
 - Ultrasonic Sensor:	“ultra”
 - Load Sensor:		“weight”
 - Connection:		“tippers”
 
+Note: ZBinError only stores the states of each sensor. The actual failure and sensor checking is triggered in the main class (in `run()`). Tracking instances of sensor failures can be found in the logs.
+
+## Function Calls
 
 ### check()
 Checks if a sensor has faulted by comparing a sensor’s number of failures with its tolerance level (sensorCount > sensorMax). If it has, it will update its status (sensorOn) and double its tolerance level before reporting it to the log.
