@@ -31,11 +31,13 @@ measure_dist: waits to reset the ultrasonic sensor, pings, waits to receive a re
 ### parseJSON
 Reads the binData.json file for parameters necessary to configure the server’s connection.
 
-### add_data_to_local(self, timestamp, [measurements])
+### add_data_to_local(timestamp, [measurements])
 Saves data recorded from measurements into a local database. Uses SQL to INSERT values into a BINS table (if not existing will CREATE a table).
 
-### update_tippers
+### update_tippers([measurements])
 Retrieves and uploads data from the local database to the TIPPERS server. If the server is offline, the bin will skip uploading. Once uploaded, the bin will DROP all the data its committed. If the Pi is unable to upload after multiple times, it’s connection is faulted.
+
+Note that our servers only accept a fixed amount of sensor data, so the code must be changed to accommodate those changes (future update will make it work for all sensors)
 
 ### log_setup
 Initializes the logging directory and a log file marked with the start date and time to monitor the bin's status.
